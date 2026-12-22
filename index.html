@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CursedMR | Roblox games and Discord bots</title>
+  <meta name="description" content="CursedMR, 21, developer and streamer. I make Roblox games, Discord bots and more.">
+  <meta property="og:title" content="CursedMR">
+  <meta property="og:description" content="Roblox games, Discord bots and more. Knock the name over.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e161d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e161d'/%3E%3Cpath d='M8 6h16v5H13v10h11v5H8z' fill='%23f2f3f3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <nav class="nav" aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#bots">Bots</a>
+      <a href="#contact" data-needs="contact">Contact</a>
+    </nav>
+    <div class="hero-copy">
+      <h1>CursedMR</h1>
+      <p class="lead">I’m 21, a developer and streamer. I make Roblox games, Discord bots and more.</p>
+      <div class="actions">
+        <a class="button" href="#contact" data-needs="contact">Start a project</a>
+        <button class="button quiet" id="topple" type="button">Knock it over</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="games" aria-labelledby="games-title">
+      <div class="intro">
+        <h2 id="games-title">Games I’ve worked on. Go ahead, play them.</h2>
+        <p>Each one is a miniature I made for this page, so you can feel the idea in ten seconds. The real games are on Roblox.</p>
+      </div>
+
+      <div class="games">
+        <article class="game wide swing" data-game="swing">
+          <canvas aria-hidden="true"></canvas>
+          <div class="caption">
+            <div>
+              <h3>Swing for Brainrot</h3>
+              <p>I helped build this one. Let go at the right moment and see how far you fly.</p>
+            </div>
+            <div class="play">
+              <output>Best: 0 studs</output>
+              <button class="button" type="button" data-act="main">Let go</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="game clicker" data-game="clicker">
+          <canvas aria-hidden="true"></canvas>
+          <div class="caption">
+            <div>
+              <h3>Clicker games</h3>
+              <p>I’ve made several small ones. Click, earn, then buy something that clicks for you.</p>
+            </div>
+            <div class="play">
+              <output>0 bricks</output>
+              <button class="button" type="button" data-act="main">Click</button>
+              <button class="button quiet" type="button" data-act="buy">Buy auto clicker</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="game farm" data-game="farm">
+          <canvas aria-hidden="true"></canvas>
+          <div class="caption">
+            <div>
+              <h3>Farm Tycoon</h3>
+              <p>Wait for the crops to turn gold, harvest them and put the coins into more land.</p>
+            </div>
+            <div class="play">
+              <output>0 coins</output>
+              <button class="button" type="button" data-act="main">Harvest</button>
+              <button class="button quiet" type="button" data-act="buy">Buy a plot</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="game wide plusone" data-game="plusone">
+          <canvas aria-hidden="true"></canvas>
+          <div class="caption">
+            <div>
+              <h3>+1 games</h3>
+              <p>You get +1 jump every second. Wait until you’re strong enough, then clear the wall.</p>
+            </div>
+            <div class="play">
+              <output>Jump +0, wall 1 of 5</output>
+              <button class="button" type="button" data-act="main">Jump</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bots" id="bots" aria-labelledby="bots-title">
+      <div class="intro">
+        <h2 id="bots-title">Bots built for one server at a time.</h2>
+        <p>I’ve made several bots for Discord servers. These three work for KryptaMC. Click one to say hi.</p>
+      </div>
+      <div class="crew" data-game="robots">
+        <canvas aria-hidden="true"></canvas>
+        <ul>
+          <li>KryptaMC</li>
+          <li>Krypta Security</li>
+          <li>Krypta Support</li>
+        </ul>
+      </div>
+      <div class="try">
+      <div>
+        <h3>Now talk to mine.</h3>
+        <p>CursedBot lives on this page. Type a command or pick one. If you’re brave, try /curse.</p>
+      </div>
+      <div class="chat">
+        <div class="log" id="log" role="log" aria-label="Chat history" tabindex="0"></div>
+        <div class="commands" id="commands" role="group" aria-label="Commands"></div>
+        <form id="chat-form">
+          <label class="sr" for="chat-input">Type a command</label>
+          <input id="chat-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="/help">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-needs="contact">
+      <h2>Tell me what you want to build.</h2>
+      <p>A game, a bot or something in between. A rough idea is enough. Add me on Discord:</p>
+      <div id="contact-body"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>CursedMR</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <noscript><style>[data-needs], .try, #topple, .game canvas, .crew canvas, .play { display: none !important; }</style></noscript>
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+  <script src="bricks.js"></script>
+  <script src="hero.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>
