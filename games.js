@@ -24,6 +24,8 @@
     });
   }
 
+  window.Bricks.figure = figure;
+
   function swing(ui) {
     const PIVOT = 17, ROPE = 8.3, HANDS = 5.7, ARM = ROPE + HANDS / 2, G = 34;
     const view = { target: [4, 8, 0], pitch: .2, w: 46, h: 27, shift: -.16 };

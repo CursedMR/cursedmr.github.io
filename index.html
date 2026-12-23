@@ -21,16 +21,19 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <nav class="nav" aria-label="Main">
+    <a class="home" href="#top">CursedMR</a>
+    <a href="#games">Games</a>
+    <a href="#bots">Bots</a>
+    <a class="extra" href="#process">How it works</a>
+    <a class="button" href="#contact" data-needs="contact">Start a project</a>
+  </nav>
+
   <header class="hero" id="top">
     <canvas id="scene" aria-hidden="true"></canvas>
-    <nav class="nav" aria-label="Main">
-      <a href="#games">Games</a>
-      <a href="#bots">Bots</a>
-      <a href="#contact" data-needs="contact">Contact</a>
-    </nav>
     <div class="hero-copy">
       <h1>CursedMR</h1>
-      <p class="lead">I’m 21, a developer and streamer. I make Roblox games, Discord bots and more.</p>
+      <p class="lead">I’m 21, a developer and streamer. Bring me an idea for a Roblox game or a Discord bot, and I’ll build it.</p>
       <div class="actions">
         <a class="button" href="#contact" data-needs="contact">Start a project</a>
         <button class="button quiet" id="topple" type="button">Knock it over</button>
@@ -39,6 +42,15 @@
   </header>
 
   <main id="main">
+    <section class="offer" aria-labelledby="offer-title" data-needs="contact">
+      <h2 id="offer-title">What do you need?</h2>
+      <ul>
+        <li><a href="#contact" data-pick="game"><strong>A Roblox game</strong><span>A new one from scratch, or help with the one you’ve already started.</span></a></li>
+        <li><a href="#contact" data-pick="bot"><strong>A Discord bot</strong><span>Commands, support and security, built around how your server works.</span></a></li>
+        <li><a href="#contact" data-pick="other"><strong>Something else</strong><span>Describe it, and I’ll tell you honestly whether I can build it.</span></a></li>
+      </ul>
+    </section>
+
     <section id="games" aria-labelledby="games-title">
       <div class="intro">
         <h2 id="games-title">Games I’ve worked on. Go ahead, play them.</h2>
@@ -136,9 +148,59 @@
       </div>
     </section>
 
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="intro">
+        <h2 id="process-title">From your idea to people playing it.</h2>
+        <p>Keep scrolling and watch a small game come together. Yours takes the same four steps, and so does a bot.</p>
+      </div>
+      <div class="track">
+        <div class="stage"><canvas aria-hidden="true"></canvas></div>
+        <ol>
+          <li><div><h3>You tell me the idea</h3><p>A few sentences on Discord are enough. I ask questions until we both see the same thing.</p></div></li>
+          <li><div><h3>You try a rough version</h3><p>Grey blocks you can jump on, or a bot with its first command. This is the best time to change your mind.</p></div></li>
+          <li><div><h3>I build it properly</h3><p>Looks, details and everything around it. You see it grow and tell me what feels off.</p></div></li>
+          <li><div><h3>It goes live</h3><p>We test it together one last time. Then the lights go on and the players come in.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="contact" id="contact" data-needs="contact">
       <h2>Tell me what you want to build.</h2>
-      <p>A game, a bot or something in between. A rough idea is enough. Add me on Discord:</p>
+      <p>Pick what fits and your message writes itself. Then send it to me on Discord.</p>
+      <form id="brief">
+        <div class="choices">
+          <fieldset>
+            <legend>What is it?</legend>
+            <div class="chips">
+              <label><input type="radio" name="kind" value="game" checked><span>Roblox game</span></label>
+              <label><input type="radio" name="kind" value="bot"><span>Discord bot</span></label>
+              <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="needs">
+            <legend>What do you need?</legend>
+            <div class="chips"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Where are you right now?</legend>
+            <div class="chips">
+              <label><input type="radio" name="stage" value="just an idea" checked><span>Just an idea</span></label>
+              <label><input type="radio" name="stage" value="I have a plan"><span>I have a plan</span></label>
+              <label><input type="radio" name="stage" value="already started"><span>Already started</span></label>
+            </div>
+          </fieldset>
+          <label class="about" for="about">Describe it in a sentence or two <span>(optional)</span></label>
+          <textarea id="about" name="about" rows="3" maxlength="600"></textarea>
+        </div>
+        <div class="letter">
+          <h3>Your message</h3>
+          <p id="message"></p>
+          <button class="button" type="submit">Copy message</button>
+          <p id="copy-status" role="status"></p>
+          <p class="note">Nothing is sent from this page. You decide when to paste it.</p>
+        </div>
+      </form>
+      <p class="send">Send it to me on Discord:</p>
       <div id="contact-body"></div>
     </section>
   </main>
@@ -148,11 +210,13 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <noscript><style>[data-needs], .try, #topple, .game canvas, .crew canvas, .play { display: none !important; }</style></noscript>
+  <noscript><style>#brief, .contact > p, .stage, .try, #topple, .game canvas, .crew canvas, .play { display: none !important; }</style></noscript>
   <script src="content.js"></script>
   <script src="main.js"></script>
   <script src="bricks.js"></script>
   <script src="hero.js"></script>
   <script src="games.js"></script>
+  <script src="process.js"></script>
+  <script src="brief.js"></script>
 </body>
 </html>

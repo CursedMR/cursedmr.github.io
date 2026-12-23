@@ -73,6 +73,12 @@
   const curse = () => (window.curse || window.toggleCurse)();
   document.getElementById("topple").addEventListener("click", curse);
 
+  // The bar gets a background once it leaves the hero
+  const nav = document.querySelector(".nav");
+  const bar = () => nav.classList.toggle("solid", scrollY > innerHeight * .6);
+  addEventListener("scroll", bar, { passive: true });
+  bar();
+
   // Bot
   const log = document.getElementById("log");
   const say = (from, text) => {

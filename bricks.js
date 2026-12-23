@@ -54,6 +54,13 @@
   uniform sampler2DShadow uMap;
   uniform float uGround, uHeight, uTexel, uAlpha; uniform vec4 uFade;
   void main(){
+    float f=0.;
+    if(uGround>.5){
+      float y=gl_FragCoord.y/uHeight;
+      f=smoothstep(uFade.x,uFade.x-20.,vW.z)+smoothstep(uFade.y,uFade.y+8.,vW.z)
+       +smoothstep(uFade.z,uFade.z+14.,abs(vW.x-uFade.w))+smoothstep(.2,.0,y)+smoothstep(.86,1.,y);
+      // Fully faded floor needs no lighting
+      if(f>=1.){ o=vec4(uBg,1.); return; } }
     vec3 n=normalize(vN), s=vS.xyz*.5+.5, e=normalize(uEye-vW); float lit=0.;
     if(all(greaterThan(s.xy,vec2(0.)))&&all(lessThan(s.xy,vec2(1.)))){
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)
@@ -74,11 +81,7 @@
     c+=glow*base*1.1;
     c=pow(c/(1.+c*.28),vec3(1./2.2));
     float a=uAlpha;
-    if(uGround>.5){
-      float y=gl_FragCoord.y/uHeight;
-      float f=smoothstep(uFade.x,uFade.x-20.,vW.z)+smoothstep(uFade.y,uFade.y+8.,vW.z)
-             +smoothstep(uFade.z,uFade.z+14.,abs(vW.x-uFade.w))+smoothstep(.2,.0,y)+smoothstep(.86,1.,y);
-      f=clamp(f,0.,1.); c=mix(c,uBg,f); a=mix(a,1.,f); }
+    if(uGround>.5){ c=mix(c,uBg,f); a=mix(a,1.,f); }
     // A little noise keeps the dark gradients free of banding
     c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;
     o=vec4(c,a); }`;
@@ -95,8 +98,8 @@
     }
     return out;
   }
-  function studMesh() {
-    const out = [], seg = 18, rad = .31, y = .2;
+  function studMesh(seg) {
+    const out = [], rad = .31, y = .2;
     for (let i = 0; i < seg; i++) {
       const a = (i / seg) * Math.PI * 2, b = ((i + 1) / seg) * Math.PI * 2;
       const A = [Math.cos(a), Math.sin(a)], B = [Math.cos(b), Math.sin(b)];
@@ -128,7 +131,8 @@
       }
       gl.linkProgram(p);
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || "Shader error");
-      return { p, u: (name) => gl.getUniformLocation(p, name) };
+      const found = {};
+      return { p, u: (name) => (name in found ? found[name] : (found[name] = gl.getUniformLocation(p, name))) };
     }
     function mesh(verts, instances, fixed) {
       const vao = gl.createVertexArray(), inst = gl.createBuffer();
@@ -151,12 +155,12 @@
       main = program(VS, FS);
       depth = program(VS, FS_DEPTH);
       boxes = mesh(boxMesh(), new Float32Array(600 * FLOATS));
-      studs = mesh(studMesh(), new Float32Array(1800 * FLOATS));
+      studs = mesh(studMesh(18), new Float32Array(1800 * FLOATS));
       const f = options.field, area = [];
       for (let x = Math.round(f.cx || 0) - f.x - 14; x <= Math.round(f.cx || 0) + f.x + 14; x++) {
         for (let z = f.back - 20; z <= f.front + 8; z++) area.push(...cell(x, z, [1, 1, 1]));
       }
-      floor = mesh(studMesh(), new Float32Array(area), true);
+      floor = mesh(studMesh(10), new Float32Array(area), true);
       const quad = [];
       for (const [x, z] of [[-1, 1], [1, 1], [1, -1], [-1, 1], [1, -1], [-1, -1]]) quad.push(x, 0, z, 0, 1, 0);
       plate = mesh(quad, new Float32Array(cell(0, 0, [300, 1, 300])), true);
@@ -271,9 +275,24 @@
 
     /* Loop: only runs while something moves and the canvas is on screen */
     let raf = 0, last = 0, onScreen = false, lost = false;
+    // Slow devices get fewer pixels instead of fewer frames. If that doesn't help, something else
+    // sets the pace (a battery saver, for example) and the scene goes back to being sharp.
+    let sharp = 1, frames = 0, time = 0, before = 0, settled = false;
+    function pace(ms) {
+      if (settled || ms <= 0 || ms > 250) return;
+      time += ms;
+      if (++frames < 40) return;
+      const average = time / frames;
+      frames = time = 0;
+      if (before && average > before * .92) { sharp = Math.min(1, sharp / .75); settled = true; }
+      else if (average > 24 && sharp > .5) { before = average; sharp *= .75; }
+      else { settled = before > 0; return; }
+      resize();
+    }
     function frame(now) {
       raf = 0;
       if (lost) return;
+      pace(now - last);
       const dt = Math.min(Math.max(now - last, 0) / 1000, 1 / 30);
       last = now;
       let busy = options.update(dt / 2);
@@ -304,7 +323,7 @@
     function resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
-      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / (w * h))) * sharp;
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
       aspect = w / h;
